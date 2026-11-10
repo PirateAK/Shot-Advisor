@@ -343,3 +343,82 @@ body,
   color: #d70015;
   font-size: 14px;
 }
+
+.badge-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.badge-measured {
+  background: rgba(36, 138, 61, 0.15);
+  color: var(--ok);
+}
+
+.badge-estimate {
+  background: rgba(178, 80, 0, 0.15);
+  color: #b25000;
+}
+
+.badge-recommend {
+  background: rgba(10, 132, 255, 0.15);
+  color: var(--accent);
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.settings-row strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-warn {
+  border: 1px solid rgba(178, 80, 0, 0.4);
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  text-align: right;
+}
+
+.segmented-wrap {
+  flex-wrap: wrap;
+}
+
+.segmented-wrap .segment {
+  flex: 1 1 45%;
+  min-height: 44px;
+}

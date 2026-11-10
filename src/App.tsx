@@ -1,21 +1,27 @@
 import { useEffect, useState } from 'react';
 import { CameraScreen } from './ui/CameraScreen';
+import { ExposureScreen } from './ui/ExposureScreen';
 import { ProfileForm } from './ui/ProfileForm';
 import { AboutScreen } from './ui/AboutScreen';
 import { loadProfile, saveProfile } from './storage/profileStorage';
 import type { CameraProfile } from './core/profile';
+import type { LightInput } from './core/exposure';
 
-type Tab = 'camera' | 'profile' | 'about';
+type Tab = 'camera' | 'profile' | 'exposure' | 'about';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'camera', label: 'Camera' },
   { id: 'profile', label: 'Profile' },
+  { id: 'exposure', label: 'Exposure' },
   { id: 'about', label: 'About' },
 ];
+
+const DEFAULT_LIGHT: LightInput = { source: 'estimate', ev100: 12, label: 'Overcast daylight' };
 
 export function App() {
   const [tab, setTab] = useState<Tab>('camera');
   const [profile, setProfile] = useState<CameraProfile>(loadProfile);
+  const [light, setLight] = useState<LightInput>(DEFAULT_LIGHT);
 
   useEffect(() => {
     saveProfile(profile);
@@ -30,6 +36,9 @@ export function App() {
       <main className="app-main">
         {tab === 'camera' && <CameraScreen />}
         {tab === 'profile' && <ProfileForm profile={profile} onChange={setProfile} />}
+        {tab === 'exposure' && (
+          <ExposureScreen profile={profile} light={light} onLightChange={setLight} />
+        )}
         {tab === 'about' && <AboutScreen />}
       </main>
 
