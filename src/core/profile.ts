@@ -78,6 +78,11 @@ export function sensorDiagonalMm(p: Pick<CameraProfile, 'sensorWidthMm' | 'senso
   return Math.hypot(p.sensorWidthMm, p.sensorHeightMm);
 }
 
+/** Sensor height in mm, or null if unknown. */
+export function sensorHeightMm(p: Pick<CameraProfile, 'sensorHeightMm'>): number | null {
+  return p.sensorHeightMm !== null && p.sensorHeightMm > 0 ? p.sensorHeightMm : null;
+}
+
 /** Crop factor relative to full frame, or null if sensor size is unknown. */
 export function cropFactor(p: CameraProfile): number | null {
   const diag = sensorDiagonalMm(p);

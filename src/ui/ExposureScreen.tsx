@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   LIGHT_PRESETS,
   PRIORITIES,
@@ -6,43 +6,33 @@ import {
   ev100,
   equivalents,
   formatShutter,
-  handheldMaxShutter,
-  solveExposure,
   STANDARD_APERTURES,
   type LightInput,
   type Priority,
 } from '../core/exposure';
-import { SHUTTER_OPTIONS, cropFactor, equivalentFocalLengthMm, type CameraProfile } from '../core/profile';
+import { recommend } from '../core/recommend';
+import { SHUTTER_OPTIONS, type CameraProfile } from '../core/profile';
 
 interface ExposureScreenProps {
   profile: CameraProfile;
   light: LightInput;
   onLightChange: (light: LightInput) => void;
+  priority: Priority;
+  onPriorityChange: (priority: Priority) => void;
 }
 
-const FREEZE_MAX_SHUTTER_S = 1 / 500;
-
-export function ExposureScreen({ profile, light, onLightChange }: ExposureScreenProps) {
-  const [priority, setPriority] = useState<Priority>('balanced');
+export function ExposureScreen({
+  profile,
+  light,
+  onLightChange,
+  priority,
+  onPriorityChange,
+}: ExposureScreenProps) {
   const [showCalibration, setShowCalibration] = useState(false);
   const [reading, setReading] = useState({ aperture: 8, shutterS: 1 / 125, iso: 100 });
 
   const priorityDef = PRIORITIES.find((p) => p.id === priority)!;
-
-  const result = useMemo(() => {
-    const equiv = equivalentFocalLengthMm(profile);
-    const handheld = handheldMaxShutter(equiv);
-    const isFreeze = priority === 'freeze';
-    return solveExposure({
-      ev100: light.ev100,
-      targetAperture: priorityDef.targetAperture,
-      maxShutterS: isFreeze ? FREEZE_MAX_SHUTTER_S : handheld.seconds,
-      limitReason: isFreeze ? 'motion-freezing speed' : 'handheld-safe speed',
-      maxShutterAssumed: !isFreeze && handheld.assumed,
-      profile,
-      cropFactor: cropFactor(profile),
-    });
-  }, [profile, light, priority, priorityDef]);
+  const { result } = recommend(profile, light, priority);
 
   const extraRows = result.feasible ? equivalents(light.ev100, result) : [];
 
@@ -164,7 +154,7 @@ export function ExposureScreen({ profile, light, onLightChange }: ExposureScreen
               type="button"
               aria-pressed={priority === p.id}
               className={priority === p.id ? 'segment segment-active' : 'segment'}
-              onClick={() => setPriority(p.id)}
+              onClick={() => onPriorityChange(p.id)}
             >
               {p.label}
             </button>

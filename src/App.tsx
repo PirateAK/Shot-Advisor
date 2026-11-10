@@ -5,7 +5,8 @@ import { ProfileForm } from './ui/ProfileForm';
 import { AboutScreen } from './ui/AboutScreen';
 import { loadProfile, saveProfile } from './storage/profileStorage';
 import type { CameraProfile } from './core/profile';
-import type { LightInput } from './core/exposure';
+import type { LightInput, Priority } from './core/exposure';
+import { recommend } from './core/recommend';
 
 type Tab = 'camera' | 'profile' | 'exposure' | 'about';
 
@@ -22,10 +23,14 @@ export function App() {
   const [tab, setTab] = useState<Tab>('camera');
   const [profile, setProfile] = useState<CameraProfile>(loadProfile);
   const [light, setLight] = useState<LightInput>(DEFAULT_LIGHT);
+  const [priority, setPriority] = useState<Priority>('balanced');
+  const [subjectMm, setSubjectMm] = useState(3000);
 
   useEffect(() => {
     saveProfile(profile);
   }, [profile]);
+
+  const recommendation = recommend(profile, light, priority);
 
   return (
     <div className="app">
@@ -34,10 +39,23 @@ export function App() {
       </header>
 
       <main className="app-main">
-        {tab === 'camera' && <CameraScreen />}
+        {tab === 'camera' && (
+          <CameraScreen
+            profile={profile}
+            recommendation={recommendation}
+            subjectMm={subjectMm}
+            onSubjectMmChange={setSubjectMm}
+          />
+        )}
         {tab === 'profile' && <ProfileForm profile={profile} onChange={setProfile} />}
         {tab === 'exposure' && (
-          <ExposureScreen profile={profile} light={light} onLightChange={setLight} />
+          <ExposureScreen
+            profile={profile}
+            light={light}
+            onLightChange={setLight}
+            priority={priority}
+            onPriorityChange={setPriority}
+          />
         )}
         {tab === 'about' && <AboutScreen />}
       </main>
