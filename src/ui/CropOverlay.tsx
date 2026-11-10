@@ -1,12 +1,14 @@
+import type { ReactNode } from 'react';
 import type { RectPercent } from '../core/geometry';
 
 interface CropOverlayProps {
   rect: RectPercent;
   label: string;
+  children?: ReactNode;
 }
 
-/** Dotted frame showing the selected crop. Purely presentational. */
-export function CropOverlay({ rect, label }: CropOverlayProps) {
+/** Dotted frame showing the selected crop. Children are positioned inside the frame. */
+export function CropOverlay({ rect, label, children }: CropOverlayProps) {
   return (
     <div
       className="crop-frame"
@@ -16,10 +18,11 @@ export function CropOverlay({ rect, label }: CropOverlayProps) {
         width: `${rect.width}%`,
         height: `${rect.height}%`,
       }}
-      role="img"
+      role="group"
       aria-label={`Crop frame ${label}`}
     >
       <span className="crop-label">{label}</span>
+      {children}
     </div>
   );
 }

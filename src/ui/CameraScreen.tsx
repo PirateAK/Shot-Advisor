@@ -10,8 +10,16 @@ import {
   type AspectRatio,
   type Orientation,
 } from '../core/geometry';
+import {
+  addMarker,
+  moveMarker,
+  removeMarker,
+  MAX_FOCUS_MARKERS,
+  type FocusMarker,
+} from '../core/focusMarkers';
 import { CropControls } from './CropControls';
 import { CropOverlay } from './CropOverlay';
+import { FocusLayer } from './FocusLayer';
 
 /** Preview container is 3:4 (width / height). */
 const PREVIEW_ASPECT = 3 / 4;
@@ -21,7 +29,26 @@ export function CameraScreen() {
   const controls = summarizeCapabilities(capabilities);
   const [orientation, setOrientation] = useState<Orientation>('portrait');
   const [ratio, setRatio] = useState<AspectRatio>(ASPECT_RATIOS[0]);
+  const [markers, setMarkers] = useState<FocusMarker[]>([]);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const rect = fitRectPercent(PREVIEW_ASPECT, frameAspect(ratio, orientation));
+
+  const handleAdd = (x: number, y: number) => {
+    const result = addMarker(markers, x, y);
+    setMarkers(result.markers);
+    if (result.added) setSelectedId(result.added.id);
+  };
+
+  const handleRemoveSelected = () => {
+    if (selectedId === null) return;
+    setMarkers((ms) => removeMarker(ms, selectedId));
+    setSelectedId(null);
+  };
+
+  const handleClear = () => {
+    setMarkers([]);
+    setSelectedId(null);
+  };
 
   return (
     <section className="screen">
@@ -29,7 +56,15 @@ export function CameraScreen() {
         {status === 'active' && stream ? (
           <>
             <CameraView stream={stream} />
-            <CropOverlay rect={rect} label={`${ratio.label} ${orientation}`} />
+            <CropOverlay rect={rect} label={`${ratio.label} ${orientation}`}>
+              <FocusLayer
+                markers={markers}
+                selectedId={selectedId}
+                onAdd={handleAdd}
+                onMove={(id, x, y) => setMarkers((ms) => moveMarker(ms, id, x, y))}
+                onSelect={setSelectedId}
+              />
+            </CropOverlay>
           </>
         ) : status === 'starting' || status === 'active' ? (
           <div className="preview-state" role="status">
@@ -53,6 +88,32 @@ export function CameraScreen() {
         onOrientationChange={setOrientation}
         onRatioChange={setRatio}
       />
+
+      <div className="card">
+        <h2 className="card-title">Focus points</h2>
+        <p className="muted">
+          Tap the frame to add a focus point ({markers.length}/{MAX_FOCUS_MARKERS}). Drag to move.
+          Tap a point to select it.
+        </p>
+        <div className="button-row">
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={handleRemoveSelected}
+            disabled={selectedId === null}
+          >
+            Remove selected
+          </button>
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={handleClear}
+            disabled={markers.length === 0}
+          >
+            Clear all
+          </button>
+        </div>
+      </div>
 
       <div className="card">
         <h2 className="card-title">Camera controls on this device</h2>
