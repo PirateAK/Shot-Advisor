@@ -1,0 +1,27 @@
+[
+  {
+    "id": "2-1",
+    "content": "[step2-1] Pure capability summary in src/core with unit tests",
+    "status": "pending"
+  },
+  {
+    "id": "2-2",
+    "content": "[step2-2] useCamera hook: permissions, no-camera, insecure-context, stop on unmount",
+    "status": "pending"
+  },
+  {
+    "id": "2-3",
+    "content": "[step2-3] CameraScreen: live preview, capability list, permission/no-camera states",
+    "status": "pending"
+  },
+  {
+    "id": "2-4",
+    "content": "[step2-4] About tab with Pro Photo Sorter link and tab bar navigation",
+    "status": "pending"
+  },
+  {
+    "id": "2-5",
+    "content": "[step2-5] Verify typecheck, tests, build, and preview in browser",
+    "status": "pending"
+  }
+]

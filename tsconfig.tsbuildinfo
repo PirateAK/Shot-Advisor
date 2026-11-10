@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/core/smoke.test.ts","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/camera/CameraView.tsx","./src/camera/useCamera.ts","./src/core/cameraStatus.test.ts","./src/core/cameraStatus.ts","./src/core/capabilities.test.ts","./src/core/capabilities.ts","./src/core/smoke.test.ts","./src/ui/AboutScreen.tsx","./src/ui/CameraScreen.tsx","./vite.config.ts"],"version":"5.9.3"}
