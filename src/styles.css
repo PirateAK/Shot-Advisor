@@ -273,3 +273,73 @@ body,
 .tab-active {
   color: var(--accent);
 }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.field > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.field input,
+.field select,
+.field-row input,
+.field-row select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  width: 100%;
+  min-width: 0;
+}
+
+.field-row input:disabled {
+  opacity: 0.5;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.derived p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.warn {
+  color: #b25000;
+}
+
+.errors {
+  margin: 0;
+  padding-left: 18px;
+  color: #d70015;
+  font-size: 14px;
+}
